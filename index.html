@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <div class="container">
+    <header class="dashboard-header">
+      <h1>User Management Dashboard</h1>
+      <button id="open-add-modal-btn" class="btn btn-primary">+ Add User</button>
+    </header>
+
+    <div class="controls-section">
+      <input type="text" id="search-input" placeholder="Search users by name or email..." />
+    </div>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <div id="loading-spinner" class="spinner-container hidden">
+      <div class="spinner"></div>
+      <p>Loading data, please wait...</p>
+    </div>
+
+    <div class="table-container">
+      <table id="users-table">
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-table-body">
+          <!-- Rows dynamically rendered via JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination-container">
+      <button id="prev-btn" class="btn btn-secondary" disabled>&laquo; Previous</button>
+      <span id="page-info">Page 1</span>
+      <button id="next-btn" class="btn btn-secondary">Next &raquo;</button>
+    </div>
+  </div>
+
+  <!-- Add / Edit User Modal -->
+  <div id="user-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Add User</h2>
+        <span id="close-modal-btn" class="close-btn">&times;</span>
+      </div>
+      <form id="user-form">
+        <input type="hidden" id="user-id" value="" />
+        
+        <div class="form-group">
+          <label for="user-name">NAME</label>
+          <input type="text" id="user-name" placeholder="e.g. Jordan Blake" required />
+        </div>
+
+        <div class="form-group">
+          <label for="user-email">EMAIL</label>
+          <input type="email" id="user-email" placeholder="e.g. jordan@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="user-job">JOB</label>
+          <input type="text" id="user-job" placeholder="e.g. Product Designer" required />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="btn btn-light">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-user-btn">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
